@@ -41,7 +41,7 @@ flutter analyze
 flutter test
 ```
 
-L'app usa l'[API REST di Agendo](https://agendoapp.it/sviluppatori) (`/api/v1`, specifica [OpenAPI](https://agendoapp.it/api/openapi.json)). Il server predefinito è `https://agendoapp.it`; per un'installazione diversa si cambia l'indirizzo nella sezione «Server» della schermata di accesso.
+L'app usa l'[API REST di Agendo](https://agendoapp.it/sviluppatori) (`/api/v1`, specifica [OpenAPI](https://agendoapp.it/api/v1/openapi)). Il server predefinito è `https://agendoapp.it`; per un'installazione diversa si cambia l'indirizzo nella sezione «Server» della schermata di accesso.
 
 ```
 lib/
