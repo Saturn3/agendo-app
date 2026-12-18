@@ -194,7 +194,7 @@ class _SummaryCard extends StatelessWidget {
               onTap: () => onOpen(next),
               child: Row(children: [
                 Expanded(
-                  child: Text('${dayLabel(parseDt(next['start']))} alle ${(next['start'] as String).substring(11)} · ${(next['client'] as Map)['name']}',
+                  child: Text('${dayLabel(parseDt(next['start']))}${isAllDay(next) ? ', giornata intera' : ' alle ${(next['start'] as String).substring(11)}'} · ${(next['client'] as Map)['name']}',
                       style: const TextStyle(fontWeight: FontWeight.w600)),
                 ),
                 const Icon(Icons.chevron_right),
@@ -227,8 +227,13 @@ class BookingTile extends StatelessWidget {
             SizedBox(
               width: 58,
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text((b['start'] as String).substring(11), style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16, color: navy)),
-                Text((b['end'] as String).substring(11), style: const TextStyle(fontSize: 12, color: Colors.black45)),
+                if (isAllDay(b)) ...[
+                  const Text('Tutto il', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13, color: navy)),
+                  const Text('giorno', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13, color: navy)),
+                ] else ...[
+                  Text((b['start'] as String).substring(11), style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16, color: navy)),
+                  Text((b['end'] as String).substring(11), style: const TextStyle(fontSize: 12, color: Colors.black45)),
+                ],
               ]),
             ),
             Expanded(

@@ -112,3 +112,22 @@ class EmptyView extends StatelessWidget {
         ],
       );
 }
+
+/// Servizi a giornata intera: l'appuntamento occupa tutto il giorno (start alle 00:00).
+bool isAllDay(Map b) => b['all_day'] == true;
+
+/// "Giornata intera" oppure "15:00–15:45".
+String bookingTime(Map b) => isAllDay(b) ? 'Giornata intera' : timeLabel(b['start'], b['end']);
+
+/// "Martedì 15 gennaio 2030 alle 15:00" oppure "Martedì 15 gennaio 2030, giornata intera".
+String whenLong(Map b, [String? start]) {
+  final s = start ?? b['start'] as String;
+  return isAllDay(b) ? '${cap(DateFormat('EEEE d MMMM y', 'it').format(parseDt(s)))}, giornata intera' : longDate(s);
+}
+
+/// Colore del servizio ("#B5654A"), con il blu dell'app come ripiego.
+Color serviceColor(Map b) {
+  final c = ((b['service'] as Map?)?['color'] ?? '').toString().replaceFirst('#', '');
+  final v = int.tryParse(c.length == 6 ? 'FF$c' : '', radix: 16);
+  return v == null ? navy : Color(v);
+}

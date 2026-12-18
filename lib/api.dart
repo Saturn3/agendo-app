@@ -95,6 +95,11 @@ class AgendoApi {
   Future<Map<String, dynamic>> bookings({String status = 'upcoming', int page = 1, String? q}) =>
       _send('GET', '/me/bookings', query: {'status': status, 'page': '$page', 'limit': '30', if (q != null && q.isNotEmpty) 'q': q});
 
+  /// Prenotazioni che occupano l'agenda tra due date (vista a calendario).
+  Future<List<Map<String, dynamic>>> calendar(String from, String to) async =>
+      ((await _send('GET', '/me/bookings', query: {'status': 'calendar', 'from': from, 'to': to, 'limit': '500'}))['bookings'] as List? ?? [])
+          .cast<Map<String, dynamic>>();
+
   Future<Map<String, dynamic>> booking(String id) => _send('GET', '/me/bookings/$id');
   Future<Map<String, dynamic>> cancel(String id) => _send('POST', '/me/bookings/$id/cancel');
   Future<Map<String, dynamic>> markPaid(String id) => _send('POST', '/me/bookings/$id/paid');

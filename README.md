@@ -5,8 +5,10 @@ App mobile per Android e iPhone di [Agendo](https://agendoapp.it), la piattaform
 ## Funzioni
 
 - **Agenda**: riepilogo della giornata, prossimi appuntamenti, prenotazioni da pagare, passate e annullate, raggruppate per giorno.
+- **Calendario** (dalla 1.1): griglia del mese con gli appuntamenti di ogni giorno, colorati per servizio, e i giorni chiusi; tocca un giorno per vedere l'elenco. Richiede Agendo 1.22 o successivo sul server.
+- **Servizi a giornata intera** (dalla 1.1): gli appuntamenti di tutto il giorno compaiono come "Giornata intera" e si spostano scegliendo solo il giorno.
 - **Dettaglio prenotazione**: dati del cliente, risposte alle domande, note; chiamata, WhatsApp, email e videochiamata con un tocco.
-- **Azioni**: sposta l'appuntamento scegliendo tra gli orari liberi, segna come pagata in sede, annulla, note interne.
+- **Azioni**: sposta l'appuntamento scegliendo tra gli orari liberi (o tra i giorni liberi per i servizi a giornata intera), segna come pagata in sede, annulla, note interne.
 - **Servizi**: attiva o disattiva i servizi prenotabili.
 - **Chiusure**: chiudi l'agenda per ferie o assenze e riapri i giorni.
 - **Account**: stato dell'abbonamento, condivisione del link della pagina di prenotazione, uscita con revoca del token.

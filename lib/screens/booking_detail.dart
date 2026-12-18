@@ -87,7 +87,7 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
       builder: (_) => RescheduleSheet(api: api, booking: b),
     );
     if (start == null || !mounted) return;
-    final ok = await confirmDialog(context, 'Spostare l\'appuntamento?', 'Nuovo orario: ${longDate(start)}. Il cliente riceve l\'email con il nuovo orario.', ok: 'Sposta');
+    final ok = await confirmDialog(context, 'Spostare l\'appuntamento?', '${isAllDay(b) ? 'Nuovo giorno' : 'Nuovo orario'}: ${whenLong(b, start)}. Il cliente riceve l\'email con il nuovo orario.', ok: 'Sposta');
     if (ok) await _run(() => api.reschedule(widget.id, start), 'Appuntamento spostato.');
   }
 
@@ -146,7 +146,7 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
       children: [
         Text('${client['name']}', style: Theme.of(context).textTheme.headlineSmall?.copyWith(color: navy, fontWeight: FontWeight.w600)),
         const SizedBox(height: 4),
-        Text(longDate(b['start']), style: const TextStyle(fontSize: 15)),
+        Text(whenLong(b), style: const TextStyle(fontSize: 15)),
         const SizedBox(height: 8),
         Wrap(spacing: 6, runSpacing: 4, children: [
           StatusChip(b['status_label'], statusColor(status)),
@@ -174,7 +174,7 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
             padding: const EdgeInsets.all(16),
             child: Column(children: [
               row('Servizio', (b['service'] as Map)['name']),
-              row('Orario', timeLabel(b['start'], b['end'])),
+              row('Orario', bookingTime(b)),
               row('Modalità', b['mode_label']),
               row('Luogo', b['location']),
               row('Prezzo', b['price_label']),
@@ -334,7 +334,7 @@ class _RescheduleSheetState extends State<RescheduleSheet> {
       child: Padding(
         padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          const Text('Nuovo orario', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600)),
+          Text(isAllDay(widget.booking) ? 'Nuovo giorno' : 'Nuovo orario', style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600)),
           const SizedBox(height: 8),
           Row(children: [
             IconButton(tooltip: 'Giorno precedente', onPressed: () => _shift(-1), icon: const Icon(Icons.chevron_left)),
@@ -349,7 +349,7 @@ class _RescheduleSheetState extends State<RescheduleSheet> {
                 : _times == null
                     ? const Center(child: CircularProgressIndicator())
                     : _times!.isEmpty
-                        ? const Center(child: Text('Nessun orario libero in questo giorno.', style: TextStyle(color: Colors.black54)))
+                        ? Center(child: Text(isAllDay(widget.booking) ? 'Questo giorno non è libero.' : 'Nessun orario libero in questo giorno.', style: const TextStyle(color: Colors.black54)))
                         : SingleChildScrollView(
                             child: Wrap(
                               spacing: 8,
@@ -358,7 +358,7 @@ class _RescheduleSheetState extends State<RescheduleSheet> {
                                 final value = '${ymd(_day)} $t';
                                 final isCurrent = value == current;
                                 return ActionChip(
-                                  label: Text(t),
+                                  label: Text(isAllDay(widget.booking) ? (isCurrent ? 'Giorno attuale' : 'Sposta a questo giorno (giornata intera)') : t),
                                   onPressed: isCurrent ? null : () => Navigator.pop(context, value),
                                 );
                               }).toList(),

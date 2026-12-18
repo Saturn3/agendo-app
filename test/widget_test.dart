@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:agendo_app/api.dart';
 import 'package:agendo_app/format.dart';
 import 'package:agendo_app/screens/agenda.dart';
+import 'package:agendo_app/screens/calendar.dart';
 import 'package:agendo_app/screens/login.dart';
 import 'package:agendo_app/session.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -84,5 +85,47 @@ void main() {
     expect(find.text('Primo colloquio · Online'), findsOneWidget);
     expect(find.text('Assistente AI'), findsOneWidget);
     expect(find.text('15:00'), findsOneWidget);
+  });
+
+  test('servizi a giornata intera', () {
+    final b = {...booking(), 'start': '2030-01-15 00:00', 'end': '2030-01-16 00:00', 'all_day': true, 'service': {'id': 'campus', 'name': 'Campus', 'color': '#B5654A'}};
+    expect(bookingTime(b), 'Giornata intera');
+    expect(whenLong(b), 'Martedì 15 gennaio 2030, giornata intera');
+    expect(serviceColor(b), const Color(0xFFB5654A));
+    expect(bookingTime(booking()), '15:00–15:45');
+  });
+
+  testWidgets('il calendario mostra i giorni del mese e gli appuntamenti del giorno scelto', (tester) async {
+    final now = DateTime.now();
+    final d = ymd(DateTime(now.year, now.month, now.day));
+    final seen = <Uri>[];
+    final session = Session()
+      ..api = AgendoApi(
+        baseUrl: 'https://agendoapp.it',
+        token: 'agd_x',
+        client: MockClient((r) async {
+          seen.add(r.url);
+          final body = r.url.path.endsWith('/me/closures')
+              ? {'closures': []}
+              : {
+                  'bookings': [
+                    {...booking(), 'start': '$d 10:00', 'end': '$d 11:00'},
+                    {...booking(), 'id': 'b2', 'start': '$d 00:00', 'end': '$d 00:00', 'all_day': true, 'client': {'name': 'Famiglia Moretti'}, 'service': {'id': 'campus', 'name': 'Campus', 'color': '#B5654A'}},
+                  ],
+                  'has_more': false,
+                };
+          return http.Response(jsonEncode(body), 200, headers: {'content-type': 'application/json'});
+        }),
+      );
+    tester.view.physicalSize = const Size(1170, 2532);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(MaterialApp(home: CalendarScreen(session: session)));
+    await tester.pumpAndSettle();
+    expect(seen.first.queryParameters['status'], 'calendar');
+    expect(find.text('Famiglia Moretti'), findsOneWidget);
+    expect(find.text('Tutto il'), findsOneWidget);
+    expect(find.text('10:00'), findsOneWidget);
+    expect(find.text('2 appuntamenti'), findsOneWidget);
   });
 }
