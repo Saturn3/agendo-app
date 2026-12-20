@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "agendo": {
+      "type": "http",
+      "url": "https://agendoapp.it/mcp"
+    }
+  }
+}

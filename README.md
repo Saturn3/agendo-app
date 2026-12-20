@@ -2,6 +2,60 @@
 
 App mobile per Android e iPhone di [Agendo](https://agendoapp.it), la piattaforma di prenotazioni online per i professionisti italiani. Con l'app il professionista gestisce la propria agenda dallo smartphone.
 
+## Claude plugin and MCP server
+
+This repository is also the Agendo plugin for Claude: `.claude-plugin/plugin.json` is the manifest and `.mcp.json` holds the server address.
+
+Agendo (https://agendoapp.it) is an online booking platform for Italian professionals such as psychologists, physiotherapists, nutritionists, coaches and consultants. This plugin connects Claude to the Agendo MCP server at `https://agendoapp.it/mcp`.
+
+It works in two ways:
+
+- Without a token, Claude can find a professional, read their services and free times, and book an appointment for you.
+- With a professional's personal token (Agendo › Impostazioni › App e assistenti AI), Claude can also read and manage that professional's own agenda. The token can be revoked at any time from the same page.
+
+### What the tools can do
+
+Most tools only read data. The tools below change data or have effects outside Claude. Claude asks you to confirm before using them.
+
+#### Tools that send, publish, delete, pay or change access
+
+| Tool | Token | What it does |
+|---|---|---|
+| `book_appointment` | No | Creates a real booking with the professional and **sends** a confirmation email to the client, with a link to manage or cancel it. For paid services it may return a payment link: the tool does **not** pay. The client pays only if they open the link and pay on the professional's Stripe page. |
+| `cancel_appointment` | Yes | **Cancels (deletes)** a booking and **sends** a cancellation email to the client. |
+| `reschedule_appointment` | Yes | Moves a booking to a new time and **sends** the updated invitation to the client. |
+| `mark_appointment_paid` | Yes | Records that the client **paid** on site. It does not charge any card or move money; it only marks the booking as paid. |
+| `set_service_active` | Yes | **Publishes** a service on the professional's public booking page or hides it, which **changes who can book** it. |
+| `add_closure` | Yes | Adds days off or special working hours, which **changes the times clients can book**. Existing bookings are not cancelled. |
+| `remove_closure` | Yes | **Deletes** a day off or special-hours entry, which reopens those times to bookings. |
+| `set_appointment_notes` | Yes | Saves private notes on a booking. Notes are not sent to the client. |
+
+No tool sends SMS or WhatsApp messages, publishes social posts, charges payments, or changes user accounts, passwords or tokens.
+
+#### Read-only tools
+
+| Tool | Token | What it does |
+|---|---|---|
+| `search_professionals` | No | Finds professionals by name, profession, city or service. |
+| `get_professional` | No | Reads a professional's profile, services, prices, booking rules and privacy notice link. |
+| `get_availability` | No | Lists free times for a service, up to 14 days. |
+| `find_nearest_slots` | No | Checks a preferred time and lists the nearest free times. |
+| `get_my_account` | Yes | Reads the professional's account and subscription status. |
+| `get_agenda_summary` | Yes | Reads today's appointments, the next appointment and monthly totals. |
+| `list_my_appointments` | Yes | Lists the professional's bookings. |
+| `get_appointment` | Yes | Reads one booking in full, including answers and notes. |
+| `get_free_slots` | Yes | Lists free times on a date, for moving a booking. |
+| `list_my_services` | Yes | Lists the professional's services. |
+| `list_closures` | Yes | Lists upcoming days off and special hours. |
+
+### Privacy
+
+Before booking, Claude must show the professional's privacy notice and get your explicit acceptance. Bookings for minors are possible only from the web page. With a token, the client data Claude reads is passed to Anthropic. Agendo privacy policy: https://agendoapp.it/privacy. Terms: https://agendoapp.it/termini.
+
+### Support
+
+Documentation: https://agendoapp.it/sviluppatori. Support: support@agendoapp.it. Publisher: ACIDSOFT S.R.L.
+
 ## Funzioni
 
 - **Agenda**: riepilogo della giornata, prossimi appuntamenti, prenotazioni da pagare, passate e annullate, raggruppate per giorno.
