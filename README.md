@@ -15,22 +15,22 @@ It works in two ways:
 
 ### What the tools can do
 
-Most tools only read data. The tools below change data or have effects outside Claude. Claude asks you to confirm before using them.
+Most tools only read data. The 8 tools below change data or have effects outside Claude: they can **send** emails, **delete** (cancel) bookings and days off, **publish** or hide services, record **payments** and **change access** to booking times. Their descriptions on the server start with "WRITE ACTION" and they are marked as not read-only (cancel and remove are also marked destructive), so Claude asks you to confirm before using them.
 
 #### Tools that send, publish, delete, pay or change access
 
 | Tool | Token | What it does |
 |---|---|---|
-| `book_appointment` | No | Creates a real booking with the professional and **sends** a confirmation email to the client, with a link to manage or cancel it. For paid services it may return a payment link: the tool does **not** pay. The client pays only if they open the link and pay on the professional's Stripe page. |
-| `cancel_appointment` | Yes | **Cancels (deletes)** a booking and **sends** a cancellation email to the client. |
-| `reschedule_appointment` | Yes | Moves a booking to a new time and **sends** the updated invitation to the client. |
-| `mark_appointment_paid` | Yes | Records that the client **paid** on site. It does not charge any card or move money; it only marks the booking as paid. |
+| `book_appointment` | No | Creates a real booking and **sends** emails: a confirmation to the client, with a link to manage or cancel it, and a notification to the professional. It adds the event to the professional's connected calendar. If the professional turned them on, a reminder and a follow-up message (email or WhatsApp Business) are **sent** later. For paid services it may return a payment link: the tool does **not** pay. The client pays only if they open the link and pay with SumUp, PayPal or Satispay. |
+| `cancel_appointment` | Yes | **Cancels (deletes)** a booking, **sends** a cancellation email to the client and removes the calendar event. It does not refund payments. |
+| `reschedule_appointment` | Yes | Moves a booking to a new time, **sends** the updated invitation to the client and updates the calendar event. |
+| `mark_appointment_paid` | Yes | Records that the client **paid** on site. It does not charge any card or move money. If the professional turned on automatic invoicing, the invoice is issued. |
 | `set_service_active` | Yes | **Publishes** a service on the professional's public booking page or hides it, which **changes who can book** it. |
 | `add_closure` | Yes | Adds days off or special working hours, which **changes the times clients can book**. Existing bookings are not cancelled. |
 | `remove_closure` | Yes | **Deletes** a day off or special-hours entry, which reopens those times to bookings. |
-| `set_appointment_notes` | Yes | Saves private notes on a booking. Notes are not sent to the client. |
+| `set_appointment_notes` | Yes | Overwrites the private notes on a booking. Nothing is sent to the client. |
 
-No tool sends SMS or WhatsApp messages, publishes social posts, charges payments, or changes user accounts, passwords or tokens.
+No tool sends SMS, publishes social posts, charges or refunds payments, or changes user accounts, passwords or tokens. WhatsApp messages are never sent directly by a tool: only the professional's own reminders after a booking, if turned on.
 
 #### Read-only tools
 
