@@ -116,13 +116,30 @@ class EmptyView extends StatelessWidget {
 /// Servizi a giornata intera: l'appuntamento occupa tutto il giorno (start alle 00:00).
 bool isAllDay(Map b) => b['all_day'] == true;
 
+/// Giorni consecutivi prenotati (1 se l'appuntamento è a orario).
+int bookingDays(Map b) => isAllDay(b) ? ((b['days'] as num?)?.toInt() ?? 1).clamp(1, 366) : 1;
+
+/// "giornata intera" oppure "3 giornate intere fino al 17 gennaio".
+String fullDays(DateTime start, int days) {
+  if (days <= 1) return 'giornata intera';
+  final last = DateTime(start.year, start.month, start.day + days - 1);
+  final to = last.day == 8 || last.day == 11 ? "all'" : 'al ';
+  return '$days giornate intere fino $to${last.day == 1 ? '1°' : last.day} ${DateFormat('MMMM', 'it').format(last)}';
+}
+
+/// Giorni di calendario occupati dalla prenotazione, in formato yyyy-MM-dd.
+List<String> bookingDates(Map b) {
+  final s = parseDt(b['start'] as String);
+  return [for (var i = 0; i < bookingDays(b); i++) ymd(DateTime(s.year, s.month, s.day + i))];
+}
+
 /// "Giornata intera" oppure "15:00–15:45".
-String bookingTime(Map b) => isAllDay(b) ? 'Giornata intera' : timeLabel(b['start'], b['end']);
+String bookingTime(Map b) => isAllDay(b) ? cap(fullDays(parseDt(b['start']), bookingDays(b))) : timeLabel(b['start'], b['end']);
 
 /// "Martedì 15 gennaio 2030 alle 15:00" oppure "Martedì 15 gennaio 2030, giornata intera".
 String whenLong(Map b, [String? start]) {
   final s = start ?? b['start'] as String;
-  return isAllDay(b) ? '${cap(DateFormat('EEEE d MMMM y', 'it').format(parseDt(s)))}, giornata intera' : longDate(s);
+  return isAllDay(b) ? '${cap(DateFormat('EEEE d MMMM y', 'it').format(parseDt(s)))}, ${fullDays(parseDt(s), bookingDays(b))}' : longDate(s);
 }
 
 /// Colore del servizio ("#B5654A"), con il blu dell'app come ripiego.

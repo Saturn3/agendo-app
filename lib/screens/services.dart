@@ -85,7 +85,7 @@ class _ServicesScreenState extends State<ServicesScreen> {
                               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
                               title: Text('${s['name']}', style: const TextStyle(fontWeight: FontWeight.w600)),
                               subtitle: Text([
-                                s['all_day'] == true ? 'Giornata intera' : '${s['duration_minutes']} min',
+                                s['all_day'] == true ? (((s['max_days'] as num?) ?? 1) > 1 ? 'Giornata intera, fino a ${s['max_days']} giorni' : 'Giornata intera') : '${s['duration_minutes']} min',
                                 if ((s['price_label'] ?? '').toString().isNotEmpty) s['price_label'],
                                 if ((s['modes_label'] ?? '').toString().isNotEmpty) s['modes_label'],
                               ].join(' · ')),
