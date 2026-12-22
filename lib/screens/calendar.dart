@@ -62,10 +62,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
       if (!mounted) return;
       final map = <String, List<Map<String, dynamic>>>{};
       for (final b in results[0]) {
-        // più giorni consecutivi: la prenotazione compare in ciascun giorno
-        for (final d in bookingDates(b)) {
-          map.putIfAbsent(d, () => []).add(b);
-        }
+        map.putIfAbsent((b['start'] as String).substring(0, 10), () => []).add(b);
       }
       for (final l in map.values) {
         l.sort((a, b) => isAllDay(a) != isAllDay(b) ? (isAllDay(a) ? -1 : 1) : (a['start'] as String).compareTo(b['start'] as String));

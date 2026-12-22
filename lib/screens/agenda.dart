@@ -194,7 +194,7 @@ class _SummaryCard extends StatelessWidget {
               onTap: () => onOpen(next),
               child: Row(children: [
                 Expanded(
-                  child: Text('${dayLabel(parseDt(next['start']))}${isAllDay(next) ? ', ${fullDays(parseDt(next['start']), bookingDays(next))}' : ' alle ${(next['start'] as String).substring(11)}'} · ${(next['client'] as Map)['name']}',
+                  child: Text('${dayLabel(parseDt(next['start']))}${isAllDay(next) ? ', giornata intera' : ' alle ${(next['start'] as String).substring(11)}'} · ${(next['client'] as Map)['name']}',
                       style: const TextStyle(fontWeight: FontWeight.w600)),
                 ),
                 const Icon(Icons.chevron_right),

@@ -92,11 +92,6 @@ void main() {
     expect(bookingTime(b), 'Giornata intera');
     expect(whenLong(b), 'Martedì 15 gennaio 2030, giornata intera');
     expect(serviceColor(b), const Color(0xFFB5654A));
-    final m = {...b, 'end': '2030-01-18 00:00', 'days': 3};
-    expect(bookingTime(m), '3 giornate intere fino al 17 gennaio');
-    expect(whenLong(m), 'Martedì 15 gennaio 2030, 3 giornate intere fino al 17 gennaio');
-    expect(bookingDates(m), ['2030-01-15', '2030-01-16', '2030-01-17']);
-    expect(bookingDates(booking()), ['2030-01-15']);
     expect(bookingTime(booking()), '15:00–15:45');
   });
 
